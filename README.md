@@ -1,46 +1,36 @@
-# TFG — Absence of poor local minima
+# Absence of poor local minima
 
-Experimentos numéricos sobre paisajes no convexos, redes lineales profundas, factorización matricial, completación matricial y sobreparametrización ReLU.
+Este repositorio recoge los experimentos de mi TFG sobre la ausencia de mínimos locales pobres en algunos problemas de aprendizaje automático.
 
-## Notebooks principales
+Los notebooks acompañan la parte teórica con ejemplos de redes lineales profundas, factorización de matrices y redes ReLU. También incluyen un caso de completación matricial en el que dos soluciones distintas ajustan las mismas entradas observadas.
 
-| Notebook | Experimento | Figura de la memoria indicada en la conversación del TFG |
-|---|---|---|
-| `notebooks/01_paisaje_no_convexo.ipynb` | Paisaje de ½(uv−1)², puntos de silla y trayectorias | 4.1 |
-| `notebooks/02_red_lineal_profunda.ipynb` | Red lineal de tres matrices de pesos | 3.2 |
-| `notebooks/Principales/03/03_factorizacion_rango_bajo.ipynb` | Factorización completamente observada y efecto del rango | 4.2 |
-| `notebooks/Principales/05/04_completacion_matricial_no_unicidad.ipynb` | Dos completaciones exactas compatibles con las mismas observaciones | 4.3 |
-| `notebooks/Principales/A1/05_relu_sobreparametrizada.ipynb` | Rango de las características ReLU e interpolación | 5.2 |
+## Contenido
 
-La correspondencia de figuras procede de la conversación «Consultar notebooks»; no se ha cotejado con el PDF final de la memoria.
+- `notebooks/`: cuadernos con el código, las explicaciones y los resultados.
+- `figures/`: carpeta reservada para las figuras exportadas.
+- `requirements.txt`: dependencias de Python.
 
-## Experimentos auxiliares
+### Experimentos principales
 
-- `notebooks/Principales/04/A1_efecto_numero_observaciones.ipynb`: efecto de la cantidad de observaciones.
-- `notebooks/Principales/A2/A2_completacion_baja_dimension.ipynb`: recuperación de una matriz pequeña y comparación con una máscara pobre.
+| Notebook | Qué se estudia |
+|---|---|
+| [01. Paisaje no convexo](notebooks/01_paisaje_no_convexo.ipynb) | Una función sencilla con un punto de silla y varios mínimos globales. |
+| [02. Red lineal profunda](notebooks/02_red_lineal_profunda.ipynb) | Entrenamiento desde distintas inicializaciones. |
+| [03. Factorización de rango bajo](notebooks/Principales/03/03_factorizacion_rango_bajo.ipynb) | Reconstrucción de una matriz y efecto del rango elegido. |
+| [04. Completación matricial](notebooks/Principales/05/04_completacion_matricial_no_unicidad.ipynb) | Falta de unicidad y dependencia de la inicialización. |
+| [05. Red ReLU sobreparametrizada](notebooks/Principales/A1/05_relu_sobreparametrizada.ipynb) | Relación entre anchura, rango e interpolación de los datos. |
 
-## Reproducción
+Hay dos cuadernos complementarios: uno sobre el [número de observaciones](notebooks/Principales/04/A1_efecto_numero_observaciones.ipynb) y otro sobre [completación en baja dimensión](notebooks/Principales/A2/A2_completacion_baja_dimension.ipynb).
 
-Entorno comprobado: Python 3.12, con las versiones de `requirements.txt`.
+## Cómo ejecutarlos
+
+Los experimentos se han probado con Python 3.12. Para instalar las dependencias y abrir JupyterLab:
 
 ```bash
-python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m jupyterlab
 ```
 
-Abrir un notebook y ejecutar todas las celdas desde un kernel reiniciado. Los datos son sintéticos y se generan en los propios cuadernos; no hacen falta archivos de datos externos. Los experimentos usan semillas fijas. Algunas celdas guardan figuras PDF en el directorio de trabajo del notebook.
+Después, abre el notebook que quieras y ejecuta las celdas en orden. Los datos se generan en cada cuaderno y las semillas están fijadas para poder repetir los experimentos. Los resultados ya están guardados, así que también puedes consultarlos directamente en GitHub.
 
-Los cuadernos incluyen resultados y figuras de una ejecución desde cero. Estos ejemplos ilustran fenómenos concretos y no constituyen demostraciones de los teoremas generales.
-
-## Observaciones de la revisión
-
-- En la red ReLU, mínimos cuadrados alcanza una pérdida cercana a cero, pero 5.000 pasos de descenso de gradiente aún dejan una pérdida aproximada de 5,05. El rango completo garantiza la existencia de una solución, no la rapidez de convergencia.
-- La comparación de anchuras ReLU selecciona la mejor pérdida entre 50 semillas por anchura; no representa una media ni una probabilidad de éxito.
-- La máscara pobre del auxiliar A2 ajusta las observaciones mucho mejor que las entradas ocultas, lo que ilustra la falta de recuperación con información insuficiente.
-- En el notebook 04 se corrigió una actualización adicional después de la última medición y se asegura que se registra la iteración final. También se normalizó la numeración de sus secciones.
-- Se excluyeron los checkpoints y las versiones de desarrollo. Los originales del escritorio se conservaron.
-
-Revisión realizada el 3 de octubre de 2026. Véase `REVISION.md`.
+Los ejemplos sirven para ilustrar los resultados del TFG. En el caso ReLU, la solución por mínimos cuadrados interpola los datos, mientras que el descenso de gradiente necesita más iteraciones para acercarse a ella.
