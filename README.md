@@ -7,7 +7,8 @@ Los notebooks acompañan la parte teórica con ejemplos de redes lineales profun
 ## Contenido
 
 - `notebooks/`: cuadernos con el código, las explicaciones y los resultados.
-- `figures/`: carpeta reservada para las figuras exportadas.
+- `figures/tfg/`: carpeta para las figuras principales.
+- `figures/supplementary/`: carpeta para las figuras complementarias.
 - `requirements.txt`: dependencias de Python.
 
 ### Experimentos principales
@@ -16,11 +17,11 @@ Los notebooks acompañan la parte teórica con ejemplos de redes lineales profun
 |---|---|
 | [01. Paisaje no convexo](notebooks/01_paisaje_no_convexo.ipynb) | Una función sencilla con un punto de silla y varios mínimos globales. |
 | [02. Red lineal profunda](notebooks/02_red_lineal_profunda.ipynb) | Entrenamiento desde distintas inicializaciones. |
-| [03. Factorización de rango bajo](notebooks/Principales/03/03_factorizacion_rango_bajo.ipynb) | Reconstrucción de una matriz y efecto del rango elegido. |
-| [04. Completación matricial](notebooks/Principales/05/04_completacion_matricial_no_unicidad.ipynb) | Falta de unicidad y dependencia de la inicialización. |
-| [05. Red ReLU sobreparametrizada](notebooks/Principales/A1/05_relu_sobreparametrizada.ipynb) | Relación entre anchura, rango e interpolación de los datos. |
+| [03. Factorización de rango bajo](notebooks/03_factorizacion_rango_bajo.ipynb) | Reconstrucción de una matriz y efecto del rango elegido. |
+| [04. Completación matricial](notebooks/04_completacion_matricial_no_unicidad.ipynb) | Falta de unicidad y dependencia de la inicialización. |
+| [05. Red ReLU sobreparametrizada](notebooks/05_red_relu_sobreparametrizada.ipynb) | Relación entre anchura, rango e interpolación de los datos. |
 
-Hay dos cuadernos complementarios: uno sobre el [número de observaciones](notebooks/Principales/04/A1_efecto_numero_observaciones.ipynb) y otro sobre [completación en baja dimensión](notebooks/Principales/A2/A2_completacion_baja_dimension.ipynb).
+Hay dos cuadernos complementarios: uno sobre el [número de observaciones](notebooks/A1_efecto_numero_observaciones.ipynb) y otro sobre [completación en baja dimensión](notebooks/A2_completacion_baja_dimension.ipynb).
 
 ## Cómo ejecutarlos
 
